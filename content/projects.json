@@ -1,0 +1,68 @@
+{
+  "1336325094": {
+    "title": "CiviScribe",
+    "category": "create",
+    "type": "ComfyUI save node",
+    "description": "Give every image its recipe. Save prompts, seeds, model identities and workflow data into images straight from ComfyUI.",
+    "intents": ["save in ComfyUI", "save time metadata", "embed workflow", "preserve generation settings", "add prompt and model credits", "save Civitai metadata while generating"],
+    "art": "/ccollins-civiscribe/assets/quill.png",
+    "website": "/ccollins-civiscribe/",
+    "action": "Visit CiviScribe",
+    "docs": "/ccollins-civiscribe/guides/quick-start/",
+    "detail": "Add the save node to a ComfyUI workflow to record the settings and resources that produced the finished image. PNG can also contain the workflow for use in ComfyUI.",
+    "featured": 1
+  },
+  "1337887930": {
+    "title": "Civitai Metadata Studio",
+    "category": "create",
+    "type": "Standalone browser editor",
+    "description": "See the recipe inside an image you already have. Inspect, verify or edit its metadata and export a new copy with its image data intact.",
+    "intents": ["edit an image", "edit existing image metadata", "repair metadata after generating", "offline local browser editor", "inspect prompt and model in existing image", "save pixels intact"],
+    "art": "/civitai-metadata-studio/assets/observatory.svg",
+    "website": "/civitai-metadata-studio/",
+    "action": "Visit Metadata Studio",
+    "docs": "/civitai-metadata-studio/trust/",
+    "detail": "Open PNG, JPEG or WebP in a standalone browser tool. Review a prompt, seed or model references, then export corrected metadata in a new image file.",
+    "featured": 2
+  },
+  "1470170504": {
+    "title": "RasterRaid",
+    "category": "discover",
+    "type": "Civitai model search",
+    "description": "Find a model by name, description, image or link. Compare releases and trace the sources as you narrow down a look.",
+    "intents": ["find a model", "search Civitai models", "find a look", "compare model versions", "find by picture", "discover LoRAs"],
+    "art": "/rasterraid/assets/rasterraid-hero.webp",
+    "website": "/rasterraid/",
+    "action": "Visit RasterRaid",
+    "docs": "/rasterraid/guide/",
+    "detail": "Use RasterRaid inside Civitai to discover resources and compare model versions. It works with several starting points, including a reference image or a known link.",
+    "featured": 3
+  },
+  "1469617139": {
+    "title": "Metadata Studio App Block",
+    "category": "create",
+    "type": "Civitai-hosted editor",
+    "description": "Read and edit an image’s prompt, seed and model metadata inside Civitai, then save a new copy with the same encoded image data.",
+    "intents": ["edit inside Civitai", "Civitai hosted App Block", "read image metadata on Civitai", "edit existing image metadata"],
+    "art": "/civitai-metadata-studio-app-block/assets/aurora-observatory.webp",
+    "website": "/civitai-metadata-studio-app-block/",
+    "action": "Visit the App Block",
+    "docs": "/civitai-metadata-studio-app-block/guide/#launch",
+    "detail": "This hosted edition runs inside Civitai. On explicit save, the finished file is handed to the host page to start the download.",
+    "featured": 4,
+    "related": "1337887930"
+  },
+  "1471098019": {
+    "title": "Civitai SAFE Handoff",
+    "category": "share",
+    "type": "Creator file sharing",
+    "description": "Hand project files to another creator and get a pickup receipt, all through Civitai’s browser-based handoff flow.",
+    "intents": ["send files", "share files with another creator", "hand off deliverables", "verified pickup receipt", "file transfer"],
+    "art": "/civitai-safe-handoff/assets/sender.png",
+    "website": "/civitai-safe-handoff/",
+    "action": "Visit SAFE Handoff",
+    "docs": "/civitai-safe-handoff/guide/",
+    "detail": "Use SAFE Handoff for a direct creator file handoff on Civitai and verify pickup through its receipt.",
+    "featured": 5
+  }
+}

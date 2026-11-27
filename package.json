@@ -1,0 +1,11 @@
+{
+  "name": "chriscollins500-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "verify:live": "node scripts/verify-live.mjs"
+  }
+}
