@@ -37,17 +37,23 @@ function checkPageUrl(value, expectedPage) {
 }
 
 async function github(url, fetcher, { allowMissing = false } = {}) {
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2026-03-10',
+    'Cache-Control': 'no-cache',
+  };
+  const token = process.env.PORTFOLIO_GITHUB_TOKEN;
+  if (token) headers.Authorization = 'Bearer ' + token;
   const response = await fetcher(url, {
-    headers: {
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2026-03-10',
-      'Cache-Control': 'no-cache',
-    },
+    headers,
     redirect: 'error',
     signal: AbortSignal.timeout(15_000),
   });
   if (allowMissing && response.status === 404) return null;
-  if (!response.ok) throw new Error(`GitHub inventory request failed (HTTP ${response.status}).`);
+  if (!response.ok) {
+    const limit = response.headers.get('x-ratelimit-remaining') === '0' ? ', rate limit exhausted' : '';
+    throw new Error(`GitHub inventory request failed (HTTP ${response.status}${limit}).`);
+  }
   const body = await response.text();
   if (body.length > 3_000_000) throw new Error('GitHub response exceeded the inventory limit.');
   return { json: JSON.parse(body), link: response.headers.get('link') ?? '' };
@@ -97,6 +103,7 @@ export async function confirmMissing(previous, repos, fetcher = fetch) {
   for (const id of missing) {
     if (!/^\d{1,16}$/.test(id)) throw new Error('Invalid previous repository ID.');
     const result = await github(new URL(`/repositories/${id}`, API), fetcher, { allowMissing: true });
+    if (result && String(result.json?.id) !== id) throw new Error('GitHub returned an unexpected repository ID.');
     if (result && includesRepo(validateRepo(result.json))) {
       throw new Error(`Repository ${id} is still public but absent from the scan. Publication skipped.`);
     }

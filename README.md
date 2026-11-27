@@ -16,7 +16,7 @@ The build uses read-only requests to GitHub and Pages. Supply a fresh output dir
 
 ## Publishing
 
-The [Publish portfolio workflow](https://github.com/chriscollins500/chriscollins500.github.io/actions/workflows/portfolio.yml) runs from `main` on a schedule, a push, or a manual dispatch. Deployment uses the `github-pages` environment. The discovery job reads only public GitHub data. The deploy job alone receives the GitHub Pages and OIDC permissions. An incomplete inventory causes the build to fail before it reaches deployment.
+The [Publish portfolio workflow](https://github.com/chriscollins500/chriscollins500.github.io/actions/workflows/portfolio.yml) runs from `main` on a schedule, a push, or a manual dispatch. Deployment uses the `github-pages` environment. Discovery reads the public inventory using the temporary repository-scoped Actions token in CI. Local builds can read anonymously. The deploy job alone receives the GitHub Pages and OIDC permissions. An incomplete inventory causes the build to fail before it reaches deployment.
 
 The `content/projects.json` file adds task phrases, images, copy and links to selected repositories. Entries are keyed by GitHub repository ID, and their portfolio URLs use that ID. Archived public originals retain a labeled page. Forks, nonpublic repositories, disabled repositories and the portfolio repository are excluded. The workflow also refuses to deploy if another project site would conflict with `/portfolio/`.
 
