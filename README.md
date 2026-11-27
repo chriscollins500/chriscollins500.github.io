@@ -1,7 +1,7 @@
 # Chris Collins project portfolio
 
 The portfolio is published at [chriscollins500.github.io](https://chriscollins500.github.io/).
-GitHub Actions lists public original repositories owned by Chris Collins. It builds a basic page for a new repository even when the repository has no custom metadata. The pilot checks three times an hour and skips publishing when the generated files match the live version. GitHub can delay scheduled runs and disable schedules in public repositories after extended repository inactivity.
+GitHub Actions lists public original repositories owned by Chris Collins. It builds a basic page for a new repository even when the repository has no custom metadata. The pilot is scheduled every five minutes, offset from the top of the hour, and skips publishing when the generated files match the live version. GitHub can delay or drop scheduled runs and disable schedules in public repositories after extended repository inactivity.
 
 ## Local development
 
